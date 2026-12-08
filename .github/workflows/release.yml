@@ -22,6 +22,16 @@ jobs:
           go-version-file: go.mod
           cache: true
 
+      # Short-lived token from the kry-oss tap GitHub App, which is installed only on
+      # kry-oss/homebrew-tap with Contents: write. App id and key are org-level settings.
+      - uses: actions/create-github-app-token@v2
+        id: tap-token
+        with:
+          app-id: ${{ vars.HOMEBREW_TAP_APP_ID }}
+          private-key: ${{ secrets.HOMEBREW_TAP_APP_PRIVATE_KEY }}
+          owner: kry-oss
+          repositories: homebrew-tap
+
       - uses: goreleaser/goreleaser-action@v6
         with:
           # `brews` (Homebrew formula) is deprecated in GoReleaser and will eventually
@@ -29,6 +39,5 @@ jobs:
           version: "v2.17.1"
           args: release --clean
         env:
-          # HOMEBREW_TAP_GITHUB_TOKEN: a token with contents:write on kry-oss/homebrew-tap only.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          HOMEBREW_TAP_GITHUB_TOKEN: ${{ secrets.HOMEBREW_TAP_GITHUB_TOKEN }}
+          HOMEBREW_TAP_GITHUB_TOKEN: ${{ steps.tap-token.outputs.token }}

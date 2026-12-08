@@ -190,8 +190,9 @@ go run . setup https://<server>   # local builds report version "dev"
    darwin/linux × amd64/arm64 archives, publishes a GitHub Release, and updates the formula
    in [kry-oss/homebrew-tap](https://github.com/kry-oss/homebrew-tap).
 
-Tags follow [semver](https://semver.org/) with a `v` prefix. The repository needs a
-`HOMEBREW_TAP_GITHUB_TOKEN` secret with write access to `kry-oss/homebrew-tap` only.
+Tags follow [semver](https://semver.org/) with a `v` prefix. The workflow writes to the tap with a
+short-lived token from the kry-oss tap GitHub App (installed only on `kry-oss/homebrew-tap`),
+using the org variable `HOMEBREW_TAP_APP_ID` and org secret `HOMEBREW_TAP_APP_PRIVATE_KEY`.
 
 ## Security
 

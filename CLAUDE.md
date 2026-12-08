@@ -62,4 +62,4 @@ accessboss-cli/
 
 ## Release
 
-Tag with `vX.Y.Z` to trigger the release workflow. GoReleaser builds for darwin/linux × amd64/arm64, publishes to GitHub Releases, and pushes a formula to `kry-oss/homebrew-tap` using `HOMEBREW_TAP_GITHUB_TOKEN` (a repo secret scoped to the tap).
+Tag with `vX.Y.Z` to trigger the release workflow. GoReleaser builds for darwin/linux × amd64/arm64, publishes to GitHub Releases, and pushes a formula to `Formula/` in `kry-oss/homebrew-tap` with a short-lived token from the kry-oss tap GitHub App (org variable `HOMEBREW_TAP_APP_ID`, org secret `HOMEBREW_TAP_APP_PRIVATE_KEY`).
