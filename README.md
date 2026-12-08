@@ -4,9 +4,8 @@ A terminal client for just-in-time access requests: pick a scope, choose a durat
 reason, and accessboss requests the access, waits until it is active and — for database
 scopes — hands you short-lived credentials from [HashiCorp Boundary](https://www.boundaryproject.io/).
 
-accessboss is a client for Kry's internal access-request service. It is public so it can be
-installed and updated with Homebrew without a GitHub token; it is not useful without an
-accessboss server (see [Server API](#server-api)).
+accessboss is a client for Kry's internal access-request service and is not useful without
+an accessboss server (see [Server API](#server-api)).
 
 ## Installation
 
@@ -16,7 +15,7 @@ accessboss server (see [Server API](#server-api)).
 brew install kry-oss/tap/accessboss
 ```
 
-Upgrade with `brew upgrade accessboss`. No GitHub token is needed.
+Upgrade with `brew upgrade accessboss`.
 
 ### Release tarball
 
