@@ -40,6 +40,7 @@ brews:
       owner: kry-oss
       name: homebrew-tap
       token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    directory: Formula
     homepage: "https://github.com/kry-oss/accessboss-cli"
     description: "Request just-in-time AWS and database access from the command line"
     license: "MIT"
