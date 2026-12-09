@@ -1,8 +1,6 @@
 name: Leak scan
 
 on:
-  push:
-    branches: [main]
   pull_request:
 
 permissions:
