@@ -1,0 +1,13 @@
+# Gitleaks default rules plus PII patterns. Add false positives to [allowlist].
+[extend]
+useDefault = true
+
+[[rules]]
+id = "personnummer"
+description = "Swedish personal identity number"
+regex = '''\b(19|20)?\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])[-+]?\d{4}\b'''
+
+[[rules]]
+id = "kry-email"
+description = "Kry email address"
+regex = '''[A-Za-z0-9._%+-]+@kry\.[a-z]{2,3}\b'''
